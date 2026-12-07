@@ -8,13 +8,9 @@ on:
      - "main"
      - "release-**"
      - "track/**"
-     paths-ignore:
-     - "terraform/**"
    pull_request:
      branches:
      - "*"
-     paths-ignore:
-     - "terraform/**"
 
 jobs:
   tests:
@@ -25,7 +21,7 @@ jobs:
     secrets:
       GH_USERNAME: ${{ secrets.GH_USERNAME }}
       GH_PAT: ${{ secrets.GH_PAT }}
-    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@740d2652da0eb646fa9091d9ca4801a159598a77 # v1.22.0
+    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@9fe7464fbcd4908f221d570f9bb40e97c76a1665 # v1.23.0
     with:
       container-name: "worker"
       pytest-model-option: '--juju-model'
@@ -34,3 +30,4 @@ jobs:
       use-charmcraftcache: false
       node-size: large
       juju-channels: '["3.6/stable", "4.0/stable"]'
+      filters: '["**", "!openspec/**", "!terraform/**"]'
