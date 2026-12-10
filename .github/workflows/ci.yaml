@@ -21,7 +21,7 @@ jobs:
     secrets:
       GH_USERNAME: ${{ secrets.GH_USERNAME }}
       GH_PAT: ${{ secrets.GH_PAT }}
-    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@9fe7464fbcd4908f221d570f9bb40e97c76a1665 # v1.23.0
+    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
     with:
       container-name: "worker"
       pytest-model-option: '--juju-model'
